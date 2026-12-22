@@ -301,5 +301,15 @@ export async function obtenerAdminEstadisticas() {
   if (!respuesta.ok) {
     throw new Error(typeof datos.detail === "string" ? datos.detail : "No se pudieron obtener las estadísticas");
   }
-  return datos;
+  // La API agrupa las métricas por dominio: { usuarios: { total, activos }, ... }
+  // El panel las espera planas: { total_usuarios, total_cursos, ... }
+  return {
+    total_usuarios: datos.usuarios?.total ?? 0,
+    total_cursos: datos.cursos?.total ?? 0,
+    total_clases: datos.clases?.total ?? 0,
+    total_matriculas: datos.matriculas?.total ?? 0,
+    matriculas_activas: datos.matriculas?.activas ?? 0,
+    matriculas_canceladas: datos.matriculas?.canceladas ?? 0,
+    matriculas_completadas: datos.matriculas?.completadas ?? 0,
+  };
 }
